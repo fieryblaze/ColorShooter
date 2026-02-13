@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dqyt6ubni5yq7"]
+
+[ext_resource type="Script" uid="uid://bubu2t6473ygo" path="res://melee_attack.gd" id="1_mq5kv"]
+[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_d8lqe"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mq5kv"]
+radius = 1.0
+height = 20.0
+
+[node name="blueAttack" type="Node2D" unique_id=1565766563]
+script = ExtResource("1_mq5kv")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=23748636]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1331418783]
+position = Vector2(10, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_mq5kv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=925846141]
+position = Vector2(10, 0)
+rotation = 1.5707964
+scale = Vector2(1, 10)
+texture = ExtResource("2_d8lqe")
+region_enabled = true
+region_rect = Rect2(2, 18, 2, 2)
+
+[node name="TimeAlive" type="Timer" parent="." unique_id=1929568018]
+wait_time = 0.1
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="TimeAlive" to="." method="_on_time_alive_timeout"]

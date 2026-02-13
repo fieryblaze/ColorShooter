@@ -1,0 +1,35 @@
+extends Node
+
+@onready var playerAttackScene = preload("res://player_attack.tscn")
+
+var num_pips = [0,0,0]
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			mouseClick(event.position)
+			
+func mouseClick(pos):
+	var playerAttack = playerAttackScene.instantiate()
+	add_child(playerAttack)
+	playerAttack.position = pos
+	playerAttack.visible = true
+	pass
+
+func collectPip(pip, mine_pip = false):
+	var amount = 1
+	if not mine_pip:
+		amount += Permanents.dict.pip_strength_modifier[pip.color]
+	Globals.playerNode.addColor(amount,pip.color)
+	pip.destroy()
+
+func increasePips(color, amount = 1):
+	num_pips[color] += amount
+
+func decreasePips(color, amount = 1):
+	num_pips[color] -= amount
+	if num_pips[color] < 0: num_pips[color] = 0
+
+func increaseEnemiesKilled(amount = 1):
+	Globals.enemies_killed += amount
+	Globals.battlefieldNode.updateEnemiesKilled()

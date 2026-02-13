@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bh8i6kisdyle7"]
+
+[ext_resource type="Script" uid="uid://bc4ujg3yku4te" path="res://player_attack.gd" id="1_m5rqh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r8f3e"]
+radius = 5.0
+
+[node name="playerAttack" type="Node2D" unique_id=58700852 groups=["singleAttack"]]
+script = ExtResource("1_m5rqh")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=563582164]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=916537878]
+shape = SubResource("CircleShape2D_r8f3e")
+
+[node name="TimeAlive" type="Timer" parent="." unique_id=1150678918]
+wait_time = 0.1
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="TimeAlive" to="." method="_on_time_alive_timeout"]

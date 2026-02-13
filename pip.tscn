@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://deve12n3bbntv"]
+
+[ext_resource type="Script" uid="uid://byj6ulwct8eav" path="res://pip.gd" id="1_2foya"]
+[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_46jm3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6fdkq"]
+radius = 4.0
+
+[node name="pip" type="Area2D" unique_id=1775003845 groups=["pip"]]
+script = ExtResource("1_2foya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=698724034]
+shape = SubResource("CircleShape2D_6fdkq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1955019699]
+texture = ExtResource("2_46jm3")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)

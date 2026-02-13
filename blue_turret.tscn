@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://binfbngba8fti"]
+
+[ext_resource type="Script" uid="uid://bnokvf24f80w6" path="res://blue_turret.gd" id="1_p3t0b"]
+[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_qalet"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w7sqh"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w3cc6"]
+radius = 20.0
+
+[node name="BlueTurret" type="Area2D" unique_id=28446742]
+z_index = -1
+z_as_relative = false
+script = ExtResource("1_p3t0b")
+scene_name = "res://blue_attack.tscn"
+attack_speed = 0.1
+sight_range = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2057395647]
+texture = ExtResource("2_qalet")
+region_enabled = true
+region_rect = Rect2(8, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1631118036]
+shape = SubResource("CircleShape2D_w7sqh")
+
+[node name="Sight" type="Area2D" parent="." unique_id=2032524948]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=517039947]
+shape = SubResource("CircleShape2D_w3cc6")

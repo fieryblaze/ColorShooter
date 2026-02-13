@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b5m6qhn0vww6m"]
+
+[ext_resource type="Script" uid="uid://dx3yk5kgg6d3m" path="res://mine.gd" id="1_iuis7"]
+[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_i6hay"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i6hay"]
+radius = 6.0
+
+[node name="Mine" type="Area2D" unique_id=1006416543]
+script = ExtResource("1_iuis7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1501047322]
+shape = SubResource("CircleShape2D_i6hay")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1856917823]
+texture = ExtResource("2_i6hay")
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 12)
+
+[node name="Timer" type="Timer" parent="." unique_id=1139774138]
+
+[node name="Progress" type="ColorRect" parent="." unique_id=1057459093]
+offset_left = -6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 8.0
+
+[node name="UpdateTimer" type="Timer" parent="." unique_id=1279947043]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="UpdateTimer" to="." method="_on_update_timer_timeout"]

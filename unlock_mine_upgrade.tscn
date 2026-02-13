@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://0rmjbenknkd"]
+
+[ext_resource type="Script" uid="uid://dyuc3l0gtqk2i" path="res://unlock_mine_upgrade.gd" id="1_5i7qa"]
+[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_2fwuf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_50jy6"]
+radius = 6.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_klxme"]
+line_spacing = 0.0
+font_size = 10
+shadow_color = Color(0, 0, 0, 0.25490198)
+
+[node name="unlock_mine_upgrade" type="Area2D" unique_id=221420596]
+script = ExtResource("1_5i7qa")
+color = null
+cost = null
+text = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=290310425]
+position = Vector2(89, -25)
+texture = ExtResource("2_2fwuf")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=912378860]
+shape = SubResource("CircleShape2D_50jy6")
+
+[node name="Popup" type="Node2D" parent="." unique_id=622011020]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="Popup" unique_id=1848716886]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="Popup/Label" unique_id=729275310]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

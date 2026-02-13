@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c22ynh61awnfu"]
+
+[ext_resource type="Script" uid="uid://dtw8ekn4oj3m7" path="res://ranged_attack.gd" id="1_lnw0l"]
+[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_27hkc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_scwu1"]
+radius = 4.0
+
+[node name="redAttack" type="Node2D" unique_id=1565766563 groups=["singleAttack"]]
+script = ExtResource("1_lnw0l")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=23748636]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1331418783]
+shape = SubResource("CircleShape2D_scwu1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=925846141]
+texture = ExtResource("2_27hkc")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="TimeAlive" type="Timer" parent="." unique_id=1929568018]
+wait_time = 60.0
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="timeout" from="TimeAlive" to="." method="_on_time_alive_timeout"]

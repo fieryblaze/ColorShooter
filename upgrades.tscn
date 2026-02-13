@@ -1,0 +1,1242 @@
+[gd_scene format=3 uid="uid://tsoao3yq73t1"]
+
+[ext_resource type="Script" uid="uid://bky2kv68krctf" path="res://upgrades.gd" id="1_ba88x"]
+[ext_resource type="Texture2D" uid="uid://br74ivdauoatm" path="res://sprites/ColorWheel.png" id="1_k80ou"]
+[ext_resource type="Texture2D" uid="uid://dri6tm1hg1cd" path="res://sprites/modifiers.png" id="5_u8xvj"]
+[ext_resource type="Texture2D" uid="uid://iofaj7io14pf" path="res://sprites/hearts.png" id="6_icixs"]
+[ext_resource type="Script" uid="uid://c04xskymic5wm" path="res://upgrade.gd" id="6_myp64"]
+[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="7_l7sqa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_usx4g"]
+radius = 4.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_klxme"]
+line_spacing = 0.0
+font_size = 10
+shadow_color = Color(0, 0, 0, 0.25490198)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fn3gv"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u8xvj"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_icixs"]
+radius = 6.0
+
+[node name="Upgrades" type="Node2D" unique_id=1053194157]
+script = ExtResource("1_ba88x")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1591211411]
+modulate = Color(1, 1, 1, 0.101960786)
+position = Vector2(576, 324)
+scale = Vector2(10.575, 10.575)
+texture = ExtResource("1_k80ou")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=804253236]
+visible = false
+position = Vector2(576, 324)
+texture = ExtResource("1_k80ou")
+
+[node name="unlock_color_red" type="Area2D" parent="." unique_id=834210441]
+position = Vector2(576, 260)
+script = ExtResource("6_myp64")
+cost = 5
+text = "Unlock Red"
+node_unlocks = ["unlock_turret_red", "unlock_color_red_strength"]
+num_unlocks = 0
+perm_to_modify = "color_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_color_red" unique_id=290310425]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_color_red" unique_id=912378860]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_color_red" unique_id=622011020]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_color_red/Popup" unique_id=1848716886]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_color_red/Popup/Label" unique_id=729275310]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_color_red_strength" type="Area2D" parent="." unique_id=461313331]
+position = Vector2(596, 248)
+script = ExtResource("6_myp64")
+text = "Increase red amount
+collected per pip by one
+per upgrade"
+node_unlocks = ["unlock_red_hp_increase", "unlock_red_max_hp_increase"]
+num_upgrades = 2
+perm_to_modify = "pip_strength_modifier"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_color_red_strength" unique_id=1643868353]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_color_red_strength" unique_id=1505796692]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_color_red_strength" unique_id=1075279638]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_color_red_strength" unique_id=488572774]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_color_red_strength/Popup" unique_id=766948911]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_color_red_strength/Popup/Label" unique_id=1117462106]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_red_hp_increase" type="Area2D" parent="." unique_id=1298539711]
+position = Vector2(556, 248)
+script = ExtResource("6_myp64")
+text = "Increase red starting
+amount by 5"
+node_unlocks = ["unlock_red_max_hp_increase"]
+perm_to_modify = "starting_health_modifier"
+mod_value = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_red_hp_increase" unique_id=2091143975]
+position = Vector2(89, -25)
+texture = ExtResource("6_icixs")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_red_hp_increase" unique_id=1909496617]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_red_hp_increase" unique_id=1669894698]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_red_hp_increase/Popup" unique_id=1953265719]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_red_hp_increase/Popup/Label" unique_id=288332595]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_red_max_hp_increase" type="Area2D" parent="." unique_id=120203320]
+position = Vector2(536, 236)
+script = ExtResource("6_myp64")
+cost = 15
+text = "Increase red maximum
+amount by 5"
+node_unlocks = []
+num_unlocks = 2
+perm_to_modify = "max_health_modifier"
+mod_value = 5.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_red_max_hp_increase" unique_id=1672167574]
+position = Vector2(89, -25)
+texture = ExtResource("6_icixs")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_red_max_hp_increase" unique_id=929680092]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_red_max_hp_increase" unique_id=1522140131]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_red_max_hp_increase" unique_id=1916595769]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_red_max_hp_increase/Popup" unique_id=1935139609]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_red_max_hp_increase/Popup/Label" unique_id=640551243]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_color_green" type="Area2D" parent="." unique_id=1636834988]
+position = Vector2(632, 356)
+script = ExtResource("6_myp64")
+color = "GREEN"
+cost = 5
+text = "Unlock Green"
+node_unlocks = ["unlock_turret_green"]
+num_unlocks = 0
+perm_to_modify = "color_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_color_green" unique_id=1903930836]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(0, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_color_green" unique_id=697787578]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_color_green" unique_id=1079454168]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_color_green/Popup" unique_id=963678504]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_color_green/Popup/Label" unique_id=2015631696]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_color_blue" type="Area2D" parent="." unique_id=683745387]
+position = Vector2(520, 356)
+script = ExtResource("6_myp64")
+color = "BLUE"
+cost = 5
+text = "Unlock Blue"
+node_unlocks = ["unlock_turret_blue"]
+num_unlocks = 0
+perm_to_modify = "color_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_color_blue" unique_id=175830378]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(0, 16, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_color_blue" unique_id=1540544895]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_color_blue" unique_id=2035750244]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_color_blue/Popup" unique_id=1813197091]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_color_blue/Popup/Label" unique_id=1939135596]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_red" type="Area2D" parent="." unique_id=1992237196]
+position = Vector2(576, 228)
+script = ExtResource("6_myp64")
+text = "Unlock Red Turret"
+node_unlocks = ["unlock_mine_red", "unlock_turret_yellow", "unlock_turret_magenta", "unlock_turret_red_range", "unlock_turret_red_speed"]
+perm_to_modify = "turret_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_red" unique_id=1771729562]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_red" unique_id=1268604376]
+shape = SubResource("CircleShape2D_fn3gv")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_red" unique_id=1933922767]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_red/Popup" unique_id=1741676742]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_red/Popup/Label" unique_id=932252931]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_red_range" type="Area2D" parent="." unique_id=1976794839]
+position = Vector2(596, 216)
+script = ExtResource("6_myp64")
+cost = 5
+text = "Increase red turret range
+by 10% per upgrade"
+node_unlocks = ["unlock_turret_red_strength"]
+num_upgrades = 10
+perm_to_modify = "turret_sight_modifier"
+mod_value = 4.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_red_range" unique_id=1667037811]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_turret_red_range" unique_id=1714660571]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(0, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_red_range" unique_id=545019836]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_red_range" unique_id=562539195]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_red_range/Popup" unique_id=1290938440]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_red_range/Popup/Label" unique_id=699035186]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_red_speed" type="Area2D" parent="." unique_id=1799257487]
+position = Vector2(556, 216)
+script = ExtResource("6_myp64")
+cost = 15
+text = "Decrease red turret time
+between shots"
+node_unlocks = ["unlock_turret_red_strength"]
+num_upgrades = 4
+perm_to_modify = "turret_speed_modifier"
+mod_value = -0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_red_speed" unique_id=1992019678]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_turret_red_speed" unique_id=1869587813]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_red_speed" unique_id=929204784]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_red_speed" unique_id=300208052]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_red_speed/Popup" unique_id=1491729899]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_red_speed/Popup/Label" unique_id=1690013283]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_red_strength" type="Area2D" parent="." unique_id=1416291740]
+position = Vector2(536, 204)
+script = ExtResource("6_myp64")
+cost = 20
+text = "Increase red turret
+attack power, but also
+its cost by one per upgrade"
+node_unlocks = ["unlock_turret_red_cost", "unlock_turret_red_cost2", "unlock_turret_red_cost3"]
+num_unlocks = 6
+num_upgrades = 3
+perm_to_modify = "turret_power_modifier"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_red_strength" unique_id=62466785]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_turret_red_strength" unique_id=414745667]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(8, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_red_strength" unique_id=707555073]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_red_strength" unique_id=874358993]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_red_strength/Popup" unique_id=1354411402]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_red_strength/Popup/Label" unique_id=779206848]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_red_cost" type="Area2D" parent="." unique_id=637091840]
+position = Vector2(516, 192)
+script = ExtResource("6_myp64")
+cost = 20
+text = "Decrease red turret
+cost by one per"
+node_unlocks = []
+perm_to_modify = "turret_cost_modifier"
+mod_value = -1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_red_cost" unique_id=431281615]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_turret_red_cost" unique_id=1915108247]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(8, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_red_cost" unique_id=2017076520]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_red_cost" unique_id=868001737]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_red_cost/Popup" unique_id=666059335]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_red_cost/Popup/Label" unique_id=1830400604]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_red_cost2" type="Area2D" parent="." unique_id=839348379]
+position = Vector2(512, 180)
+script = ExtResource("6_myp64")
+cost = 20
+text = "Decrease red turret
+cost by one"
+node_unlocks = []
+num_unlocks = 2
+perm_to_modify = "turret_cost_modifier"
+mod_value = -1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_red_cost2" unique_id=227462310]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_turret_red_cost2" unique_id=692952567]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(8, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_red_cost2" unique_id=60233756]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_red_cost2" unique_id=1541477122]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_red_cost2/Popup" unique_id=27782904]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_red_cost2/Popup/Label" unique_id=91166107]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_red_cost3" type="Area2D" parent="." unique_id=2003964104]
+position = Vector2(508, 168)
+script = ExtResource("6_myp64")
+cost = 20
+text = "Decrease red turret
+cost by one"
+node_unlocks = []
+num_unlocks = 3
+perm_to_modify = "turret_cost_modifier"
+mod_value = -1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_red_cost3" unique_id=444269075]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_turret_red_cost3" unique_id=2032313751]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(8, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_red_cost3" unique_id=1619435328]
+shape = SubResource("CircleShape2D_usx4g")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_red_cost3" unique_id=2036084281]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_red_cost3/Popup" unique_id=364345306]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_red_cost3/Popup/Label" unique_id=93307513]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_green" type="Area2D" parent="." unique_id=22015491]
+position = Vector2(660, 376)
+script = ExtResource("6_myp64")
+color = "GREEN"
+text = "Unlock Green Turret"
+node_unlocks = ["unlock_mine_green", "unlock_turret_yellow", "unlock_turret_cyan"]
+perm_to_modify = "turret_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_green" unique_id=1677529923]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(16, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_green" unique_id=2038289566]
+shape = SubResource("CircleShape2D_fn3gv")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_green" unique_id=833115615]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_green/Popup" unique_id=1384609777]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_green/Popup/Label" unique_id=1125684748]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_blue" type="Area2D" parent="." unique_id=1335240303]
+position = Vector2(492, 376)
+script = ExtResource("6_myp64")
+color = "BLUE"
+text = "Unlock Blue Turret"
+node_unlocks = ["unlock_mine_blue", "unlock_turret_cyan", "unlock_turret_magenta"]
+perm_to_modify = "turret_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_blue" unique_id=2098391572]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(8, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_blue" unique_id=962415373]
+shape = SubResource("CircleShape2D_fn3gv")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_blue" unique_id=2037166825]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_blue/Popup" unique_id=401036765]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_blue/Popup/Label" unique_id=189681426]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_yellow" type="Area2D" parent="." unique_id=226906152]
+position = Vector2(660, 272)
+script = ExtResource("6_myp64")
+color = "YELLOW"
+cost = 15
+text = "Unlock Yellow Turret"
+node_unlocks = []
+num_unlocks = 2
+perm_to_modify = "turret_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_yellow" unique_id=926179794]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(8, 16, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_yellow" unique_id=1143520855]
+shape = SubResource("CircleShape2D_fn3gv")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_yellow" unique_id=942704002]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_yellow/Popup" unique_id=2026676681]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_yellow/Popup/Label" unique_id=919124967]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_cyan" type="Area2D" parent="." unique_id=545540586]
+position = Vector2(576, 420)
+script = ExtResource("6_myp64")
+color = "CYAN"
+cost = 15
+text = "Unlock Cyan Turret"
+node_unlocks = []
+num_unlocks = 2
+perm_to_modify = "turret_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_cyan" unique_id=1407034631]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(8, 24, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_cyan" unique_id=1936051652]
+shape = SubResource("CircleShape2D_fn3gv")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_cyan" unique_id=1855705306]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_cyan/Popup" unique_id=1411796018]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_cyan/Popup/Label" unique_id=1957683540]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_turret_magenta" type="Area2D" parent="." unique_id=738465132]
+position = Vector2(492, 272)
+script = ExtResource("6_myp64")
+color = "MAGENTA"
+cost = 15
+text = "Unlock Magenta Turret"
+node_unlocks = []
+num_unlocks = 2
+perm_to_modify = "turret_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_turret_magenta" unique_id=872470898]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(8, 32, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_turret_magenta" unique_id=509327764]
+shape = SubResource("CircleShape2D_fn3gv")
+
+[node name="Popup" type="Node2D" parent="unlock_turret_magenta" unique_id=692825608]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_turret_magenta/Popup" unique_id=796409971]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_turret_magenta/Popup/Label" unique_id=1805169076]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_mine_red" type="Area2D" parent="." unique_id=124385479]
+position = Vector2(576, 196)
+script = ExtResource("6_myp64")
+cost = 15
+node_unlocks = ["unlock_mine_red_speed"]
+perm_to_modify = "mine_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_mine_red" unique_id=2018568603]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_mine_red" unique_id=765100650]
+shape = SubResource("CircleShape2D_u8xvj")
+
+[node name="Popup" type="Node2D" parent="unlock_mine_red" unique_id=244494867]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_mine_red/Popup" unique_id=2119572737]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_mine_red/Popup/Label" unique_id=1638667453]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_mine_red_speed" type="Area2D" parent="." unique_id=1892770642]
+position = Vector2(556, 176)
+script = ExtResource("6_myp64")
+cost = 5
+text = "Increase red mine
+speed"
+node_unlocks = ["unlock_mine_red_speed2"]
+num_upgrades = 5
+perm_to_modify = "mine_time_modifier"
+mod_value = -0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_mine_red_speed" unique_id=1548668324]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 12)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_mine_red_speed" unique_id=380503604]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_mine_red_speed" unique_id=435553376]
+shape = SubResource("CircleShape2D_icixs")
+
+[node name="Popup" type="Node2D" parent="unlock_mine_red_speed" unique_id=730870066]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_mine_red_speed/Popup" unique_id=222891985]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_mine_red_speed/Popup/Label" unique_id=599082526]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_mine_red_speed2" type="Area2D" parent="." unique_id=253689099]
+position = Vector2(576, 164)
+script = ExtResource("6_myp64")
+text = "Increase red mine
+speed"
+node_unlocks = ["unlock_mine_red_speed3"]
+num_unlocks = 5
+num_upgrades = 5
+perm_to_modify = "mine_time_modifier"
+mod_value = -0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_mine_red_speed2" unique_id=572302990]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 12)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_mine_red_speed2" unique_id=720134995]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_mine_red_speed2" unique_id=1070371892]
+shape = SubResource("CircleShape2D_icixs")
+
+[node name="Popup" type="Node2D" parent="unlock_mine_red_speed2" unique_id=238852857]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_mine_red_speed2/Popup" unique_id=1235192471]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_mine_red_speed2/Popup/Label" unique_id=133467971]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_mine_red_speed3" type="Area2D" parent="." unique_id=47339970]
+position = Vector2(596, 176)
+script = ExtResource("6_myp64")
+cost = 20
+text = "Increase red mine
+speed"
+node_unlocks = ["unlock_mine_red_speed4"]
+num_unlocks = 5
+num_upgrades = 5
+perm_to_modify = "mine_time_modifier"
+mod_value = -0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_mine_red_speed3" unique_id=1202546432]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 12)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_mine_red_speed3" unique_id=492734766]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_mine_red_speed3" unique_id=1766035986]
+shape = SubResource("CircleShape2D_icixs")
+
+[node name="Popup" type="Node2D" parent="unlock_mine_red_speed3" unique_id=966009766]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_mine_red_speed3/Popup" unique_id=650787800]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_mine_red_speed3/Popup/Label" unique_id=1167795940]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_mine_red_speed4" type="Area2D" parent="." unique_id=1807377130]
+position = Vector2(576, 144)
+script = ExtResource("6_myp64")
+cost = 20
+text = "Increase red mine
+speed"
+node_unlocks = []
+num_unlocks = 5
+num_upgrades = 5
+perm_to_modify = "mine_time_modifier"
+mod_value = -0.2
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_mine_red_speed4" unique_id=1780867777]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 0, 12, 12)
+
+[node name="Sprite2D2" type="Sprite2D" parent="unlock_mine_red_speed4" unique_id=787580419]
+position = Vector2(3, -3)
+texture = ExtResource("5_u8xvj")
+region_enabled = true
+region_rect = Rect2(0, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_mine_red_speed4" unique_id=1380019544]
+shape = SubResource("CircleShape2D_icixs")
+
+[node name="Popup" type="Node2D" parent="unlock_mine_red_speed4" unique_id=521720942]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_mine_red_speed4/Popup" unique_id=797798822]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_mine_red_speed4/Popup/Label" unique_id=245393865]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_mine_green" type="Area2D" parent="." unique_id=1535890180]
+position = Vector2(688, 396)
+script = ExtResource("6_myp64")
+color = "GREEN"
+cost = 15
+text = "Unlock Green Mine"
+node_unlocks = []
+perm_to_modify = "mine_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_mine_green" unique_id=1035185344]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 12, 12, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_mine_green" unique_id=15874493]
+shape = SubResource("CircleShape2D_u8xvj")
+
+[node name="Popup" type="Node2D" parent="unlock_mine_green" unique_id=182406230]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_mine_green/Popup" unique_id=274102159]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_mine_green/Popup/Label" unique_id=1260907418]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="unlock_mine_blue" type="Area2D" parent="." unique_id=719760964]
+position = Vector2(464, 396)
+script = ExtResource("6_myp64")
+color = "BLUE"
+cost = 15
+text = "Unlock Blue Mine"
+node_unlocks = []
+perm_to_modify = "mine_unlocked"
+mod_value = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="unlock_mine_blue" unique_id=1924440988]
+position = Vector2(89, -25)
+texture = ExtResource("7_l7sqa")
+offset = Vector2(-89, 25)
+region_enabled = true
+region_rect = Rect2(40, 24, 12, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="unlock_mine_blue" unique_id=1677126222]
+shape = SubResource("CircleShape2D_u8xvj")
+
+[node name="Popup" type="Node2D" parent="unlock_mine_blue" unique_id=1326101992]
+visible = false
+z_index = 5
+position = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="unlock_mine_blue/Popup" unique_id=1733293021]
+offset_right = 1.0
+offset_bottom = 14.0
+label_settings = SubResource("LabelSettings_klxme")
+
+[node name="ColorRect" type="ColorRect" parent="unlock_mine_blue/Popup/Label" unique_id=1343533295]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Button" type="Button" parent="." unique_id=541748541]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 548.0
+offset_right = 604.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "START"
+
+[node name="Label" type="Label" parent="." unique_id=1715309456]
+offset_left = 548.0
+offset_top = 32.0
+offset_right = 588.0
+offset_bottom = 55.0
+
+[connection signal="input_event" from="unlock_color_red" to="unlock_color_red" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_color_red" to="unlock_color_red" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_color_red" to="unlock_color_red" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_color_red" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_color_red_strength" to="unlock_color_red_strength" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_color_red_strength" to="unlock_color_red_strength" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_color_red_strength" to="unlock_color_red_strength" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_color_red_strength" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_red_hp_increase" to="unlock_red_hp_increase" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_red_hp_increase" to="unlock_red_hp_increase" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_red_hp_increase" to="unlock_red_hp_increase" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_red_hp_increase" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_red_max_hp_increase" to="unlock_red_max_hp_increase" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_red_max_hp_increase" to="unlock_red_max_hp_increase" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_red_max_hp_increase" to="unlock_red_max_hp_increase" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_red_max_hp_increase" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_color_green" to="unlock_color_green" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_color_green" to="unlock_color_green" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_color_green" to="unlock_color_green" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_color_green" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_color_blue" to="unlock_color_blue" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_color_blue" to="unlock_color_blue" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_color_blue" to="unlock_color_blue" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_color_blue" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_red" to="unlock_turret_red" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_red" to="unlock_turret_red" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_red" to="unlock_turret_red" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_red" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_red_range" to="unlock_turret_red_range" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_red_range" to="unlock_turret_red_range" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_red_range" to="unlock_turret_red_range" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_red_range" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_red_speed" to="unlock_turret_red_speed" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_red_speed" to="unlock_turret_red_speed" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_red_speed" to="unlock_turret_red_speed" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_red_speed" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_red_strength" to="unlock_turret_red_strength" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_red_strength" to="unlock_turret_red_strength" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_red_strength" to="unlock_turret_red_strength" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_red_strength" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_red_cost" to="unlock_turret_red_cost" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_red_cost" to="unlock_turret_red_cost" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_red_cost" to="unlock_turret_red_cost" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_red_cost" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_red_cost2" to="unlock_turret_red_cost2" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_red_cost2" to="unlock_turret_red_cost2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_red_cost2" to="unlock_turret_red_cost2" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_red_cost2" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_red_cost3" to="unlock_turret_red_cost3" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_red_cost3" to="unlock_turret_red_cost3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_red_cost3" to="unlock_turret_red_cost3" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_red_cost3" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_green" to="unlock_turret_green" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_green" to="unlock_turret_green" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_green" to="unlock_turret_green" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_green" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_blue" to="unlock_turret_blue" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_blue" to="unlock_turret_blue" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_blue" to="unlock_turret_blue" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_blue" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_yellow" to="unlock_turret_yellow" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_yellow" to="unlock_turret_yellow" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_yellow" to="unlock_turret_yellow" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_yellow" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_cyan" to="unlock_turret_cyan" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_cyan" to="unlock_turret_cyan" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_cyan" to="unlock_turret_cyan" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_cyan" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_turret_magenta" to="unlock_turret_magenta" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_turret_magenta" to="unlock_turret_magenta" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_turret_magenta" to="unlock_turret_magenta" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_turret_magenta" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_mine_red" to="unlock_mine_red" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_mine_red" to="unlock_mine_red" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_mine_red" to="unlock_mine_red" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_mine_red" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_mine_red_speed" to="unlock_mine_red_speed" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_mine_red_speed" to="unlock_mine_red_speed" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_mine_red_speed" to="unlock_mine_red_speed" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_mine_red_speed" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_mine_red_speed2" to="unlock_mine_red_speed2" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_mine_red_speed2" to="unlock_mine_red_speed2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_mine_red_speed2" to="unlock_mine_red_speed2" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_mine_red_speed2" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_mine_red_speed3" to="unlock_mine_red_speed3" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_mine_red_speed3" to="unlock_mine_red_speed3" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_mine_red_speed3" to="unlock_mine_red_speed3" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_mine_red_speed3" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_mine_red_speed4" to="unlock_mine_red_speed4" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_mine_red_speed4" to="unlock_mine_red_speed4" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_mine_red_speed4" to="unlock_mine_red_speed4" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_mine_red_speed4" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_mine_green" to="unlock_mine_green" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_mine_green" to="unlock_mine_green" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_mine_green" to="unlock_mine_green" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_mine_green" to="." method="_on_unlock"]
+[connection signal="input_event" from="unlock_mine_blue" to="unlock_mine_blue" method="_on_input_event"]
+[connection signal="mouse_entered" from="unlock_mine_blue" to="unlock_mine_blue" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="unlock_mine_blue" to="unlock_mine_blue" method="_on_mouse_exited"]
+[connection signal="unlock" from="unlock_mine_blue" to="." method="_on_unlock"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

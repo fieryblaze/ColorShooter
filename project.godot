@@ -1,0 +1,47 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Arcade Color Shooter"
+run/main_scene="uid://tsoao3yq73t1"
+config/features=PackedStringArray("4.6", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameController="*uid://g6vi8igeek66"
+Globals="*uid://x1uasouwt5m"
+SignalController="*uid://dxycuacv3nxms"
+Permanents="*uid://xtor3a16eday"
+
+[display]
+
+window/size/window_width_override=2304
+window/size/window_height_override=1296
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[global_group]
+
+enemy=""
+singleAttack=""
+pip=""
+character=""
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="mobile"
+textures/decals/filter=0

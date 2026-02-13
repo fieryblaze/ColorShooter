@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c7s2e5wxwbbvl"]
+
+[ext_resource type="Script" uid="uid://da84d8bhrqwn3" path="res://enemy_spawner.gd" id="1_ewhtn"]
+
+[node name="EnemySpawner" type="Node2D" unique_id=1710793089]
+script = ExtResource("1_ewhtn")
+
+[node name="Timer" type="Timer" parent="." unique_id=708807937]
+wait_time = 8.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
