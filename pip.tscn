@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://deve12n3bbntv"]
 
 [ext_resource type="Script" uid="uid://byj6ulwct8eav" path="res://pip.gd" id="1_2foya"]
-[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_46jm3"]
+[ext_resource type="Texture2D" uid="uid://d6bdhk1gp13v" path="res://sprites/pips.png" id="2_2foya"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6fdkq"]
 radius = 4.0
@@ -13,6 +13,12 @@ script = ExtResource("1_2foya")
 shape = SubResource("CircleShape2D_6fdkq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1955019699]
-texture = ExtResource("2_46jm3")
-region_enabled = true
+texture = ExtResource("2_2foya")
+vframes = 4
 region_rect = Rect2(0, 0, 8, 8)
+
+[node name="Timer" type="Timer" parent="." unique_id=2028913309]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

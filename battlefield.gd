@@ -102,30 +102,22 @@ func addTurret(pos, color):
 	get_node("Turrets/TurretSpot" + str(pos)).add_child(turret)
 	pass
 
-#returns -1 if no color is unlocked or unlocked color is full, otherwise returns a random color
-func getRandomUnlockedColor() -> int:
-	var c = randi_range(Globals.color.RED, Globals.color.BLUE)
-	for i in range(3):
-		c = (c+i) % 3
-		if Permanents.dict.color_unlocked[c] == 1:
-			if GameController.num_pips[c] < max_pips:
-				return c
-	return -1
 
-func _on_pip_timer_timeout() -> void:
-	var color = getRandomUnlockedColor()
-	#if no colors unlocked or have already spawned max pips, return
-	if color == -1:
-		return
-	#if GameController.num_pips >= max_pips:
+
+#func _on_pip_timer_timeout() -> void:
+	#var color = getRandomUnlockedColor()
+	##if no colors unlocked or have already spawned max pips, return
+	#if color == -1:
 		#return
-	var pip = pipScene.instantiate()
-	add_child(pip)
-	GameController.increasePips(color)
-	pip.setColor(color)
-	var pos = Vector2(randi_range(252,900), randi_range(0,648))
-	pip.global_position = pos
-	pipTimer.start(randf_range(min_pip_spawn,max_pip_spawn))
+	##if GameController.num_pips >= max_pips:
+		##return
+	#var pip = pipScene.instantiate()
+	#add_child(pip)
+	#GameController.increasePips(color)
+	#pip.setColor(color)
+	#var pos = Vector2(randi_range(252,900), randi_range(0,648))
+	#pip.global_position = pos
+	#pipTimer.start(randf_range(min_pip_spawn,max_pip_spawn))
 
 func _on_mine_button_pressed(color: String) -> void:
 	if Globals.playerNode.hasColor(5, Globals.color[color]):

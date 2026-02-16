@@ -1,7 +1,9 @@
 extends Area2D
 
+@onready var sprite = $Sprite2D
+
 var health = [0,0,0]
-var maxHealth = [5,5,5]
+var maxHealth = [50,50,50]
 
 func _enter_tree() -> void:
 	Globals.playerNode = self
@@ -10,6 +12,13 @@ func _ready() -> void:
 	for i in range(health.size()):
 		maxHealth[i] +=int(Permanents.dict.max_health_modifier[i])
 		health[i] = int(clamp(Permanents.dict.starting_health_modifier[i], 0, maxHealth[i]))
+	modulate()
+
+func modulate():
+	var percent = []
+	for i in health:
+		percent.append(float(i)/100.0)
+	sprite.modulate = Color(percent[0], percent[1], percent[2]) 
 
 func getDamaged(amount: int):
 	decreaseColor(amount, getHighestHealth())
@@ -33,6 +42,7 @@ func addColor(amount: int, c = Globals.color.BLUE):
 	if health[c] > maxHealth[c]:
 		health[c] = maxHealth[c]
 	Globals.battlefieldNode.updateColorProgress(c)
+	modulate()
 
 func decreaseColor(amount: int, c = Globals.color.BLUE):
 	checkDeath()
@@ -40,6 +50,7 @@ func decreaseColor(amount: int, c = Globals.color.BLUE):
 	if health[c] <= 0:
 		health[c] = 0
 	Globals.battlefieldNode.updateColorProgress(c)
+	modulate()
 
 func hasColor(amount: int, c = Globals.color.BLUE) -> bool:
 	return health[c] >= amount

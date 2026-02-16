@@ -1,6 +1,8 @@
 extends Node2D
 
-@onready var enemyScene = preload("res://enemy.tscn")
+@export var enemyScene:PackedScene
+
+#@onready var enemyScene = preload("res://enemy.tscn")
 @onready var timer = get_node("Timer")
 
 @export var maxSpawnTime = 16.0
@@ -26,11 +28,11 @@ func resetTimer(low = minSpawnTime, high = maxSpawnTime):
 	var time = randf_range(low, high)
 	timer.start(time)
 
-func spawnEnemy():
+func spawnEntity() -> Node:
 	var enemy = enemyScene.instantiate()
 	get_parent().add_child(enemy)
 	enemy.position = getPosition()
-	pass
+	return enemy
 	
 func getPosition() -> Vector2:
 	var degree = randi_range(minAngle,maxAngle)
@@ -38,5 +40,5 @@ func getPosition() -> Vector2:
 	return Globals.getPointOnCircle(degree, radius, center)
 
 func _on_timer_timeout() -> void:
-	spawnEnemy()
+	spawnEntity()
 	resetTimer()

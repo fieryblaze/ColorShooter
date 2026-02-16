@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dv5nqcg8cr8ig"]
 
 [ext_resource type="Script" uid="uid://cxfryd0rvgdwa" path="res://character.gd" id="1_pjt0s"]
-[ext_resource type="Texture2D" uid="uid://bbugrsyj17fw6" path="res://sprites/Bullets.png" id="2_pjt0s"]
+[ext_resource type="Texture2D" uid="uid://du37pf44gpuny" path="res://sprites/base.png" id="2_pjt0s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pjt0s"]
 radius = 16.0
@@ -10,9 +10,8 @@ radius = 16.0
 script = ExtResource("1_pjt0s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1809183203]
-scale = Vector2(2, 2)
+modulate = Color(0, 0, 0, 1)
 texture = ExtResource("2_pjt0s")
-region_enabled = true
 region_rect = Rect2(24, 0, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1581328670]

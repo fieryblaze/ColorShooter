@@ -2,7 +2,7 @@ extends Node
 
 var resource = 1000
 var dict = {
-	color_unlocked = [0,0,0],
+	color_unlocked = [1,0,0],
 	mine_unlocked = [0,0,0],
 	turret_unlocked = [0,0,0,0,0,0,0],
 
@@ -15,7 +15,7 @@ var dict = {
 	turret_power_modifier = [0,0,0,0,0,0,0], #will also increase cost by the same amount
 	starting_health_modifier = [0,0,0],
 	max_health_modifier = [0,0,0],
-	pip_strength_modifier = [0,0,0]
+	pip_strength_modifier = [5,5,5]
 	}
 var total_upgrades = 0
 

@@ -1,5 +1,7 @@
 extends Area2D
 
+@onready var pipScene = preload("res://pip.tscn")
+
 signal killed(node_signalling)
 signal damage_dealt(area, damage, node_signalling)
 
@@ -10,18 +12,19 @@ var target
 var health = 1
 var damage = 1
 var worth = 1
+var color = Globals.color.RED
 
 func _ready() -> void:
+	color = Globals.getRandomUnlockedColor()
 	killed.connect(SignalController._on_enemy_killed)
 	damage_dealt.connect(SignalController._on_enemy_damage_dealt)
 	target = get_viewport_rect().size/2
-	sprite.region_rect.position.y = (randi_range(0,2) * sprite.region_rect.size.y)
+	sprite.region_rect.position.y = ((color + 1) * sprite.region_rect.size.y)
 	if target.x <= global_position.x:
 		sprite.flip_h = true
 	pass
 
 func _physics_process(delta: float) -> void:
-	target = get_viewport_rect().size/2
 	global_position = global_position.move_toward(target, delta * speed)
 	pass
 
@@ -31,8 +34,15 @@ func getDamaged(amount: int):
 		kill()
 	pass
 
+func spawnPip():
+	var pip = pipScene.instantiate()
+	pip.position = position
+	pip.setColor(color)
+	get_parent().call_deferred("add_child", pip)
+
 func kill():
 	emit_signal("killed", self)
+	spawnPip()
 	destroy()
 	pass
 
