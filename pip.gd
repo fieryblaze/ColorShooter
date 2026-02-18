@@ -29,4 +29,6 @@ func move(target):
 	set_deferred("monitorable", false)
 
 func _on_timer_timeout() -> void:
-	destroy()
+	#only destroy if it hasn't been collected already
+	if not moving:
+		destroy()

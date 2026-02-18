@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://40kkdbme0gmx"]
+
+[ext_resource type="Script" uid="uid://bkyjocbbfaowg" path="res://turret.gd" id="1_tjdg3"]
+[ext_resource type="Texture2D" uid="uid://cwtn0bx7j134f" path="res://sprites/turrets.png" id="2_tjdg3"]
+[ext_resource type="Texture2D" uid="uid://fq7j2mh3ubib" path="res://sprites/turret_pips.png" id="3_c5apd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w7sqh"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w3cc6"]
+radius = 80.0
+
+[node name="Turret" type="Area2D" unique_id=28446742]
+z_index = -1
+z_as_relative = false
+script = ExtResource("1_tjdg3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2057395647]
+texture = ExtResource("2_tjdg3")
+hframes = 2
+vframes = 4
+region_rect = Rect2(16, 0, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1631118036]
+shape = SubResource("CircleShape2D_w7sqh")
+
+[node name="Sight" type="Area2D" parent="." unique_id=2032524948]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=517039947]
+shape = SubResource("CircleShape2D_w3cc6")
+
+[node name="Pips" type="Node2D" parent="." unique_id=885126922]
+
+[node name="Pip1" type="Sprite2D" parent="Pips" unique_id=667227491]
+visible = false
+position = Vector2(-3, -6)
+texture = ExtResource("3_c5apd")
+hframes = 4
+
+[node name="Pip2" type="Sprite2D" parent="Pips" unique_id=1308956140]
+visible = false
+position = Vector2(0, -6)
+texture = ExtResource("3_c5apd")
+hframes = 4
+
+[node name="Pip3" type="Sprite2D" parent="Pips" unique_id=1591047703]
+visible = false
+position = Vector2(3, -6)
+texture = ExtResource("3_c5apd")
+hframes = 4
+
+[connection signal="area_entered" from="Sight" to="." method="_on_sight_area_entered"]
+[connection signal="area_exited" from="Sight" to="." method="_on_sight_area_exited"]

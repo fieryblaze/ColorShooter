@@ -3,9 +3,17 @@ extends Node2D
 
 signal damage_dealt(node, damage, node_signalling)
 
+@onready var sprite: Sprite2D = $Sprite2D
+
+@onready var explosionAttackScene = preload("res://explosion_attack_scene.tscn")
+
 @export var damage = 1
-var attacked = false #Whether all of the attacks have been used up or not.
-var target = Vector2(0,0)
+@export var speed = 800
+var attacked := false #Whether all of the attacks have been used up or not.
+var target := Vector2(0,0)
+var color: int:
+	set(value):
+		sprite.frame = value + 1
 
 func setTarget(pos):
 	target = pos
@@ -15,10 +23,15 @@ func increaseDamage(dam):
 
 func _ready() -> void:
 	damage_dealt.connect(SignalController._on_attack_damage_dealt)
-
-func _process(delta: float) -> void:
-	if attacked:
+		
+func _physics_process(delta: float) -> void:
+	#don't process movement if there's no speed. Used for non-moving attacks
+	if speed == 0:
+		return
+	global_position = global_position.move_toward(target, delta * speed)
+	if global_position == target or attacked:
 		destroy()
+	pass
 
 func destroy():
 	queue_free()

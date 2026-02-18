@@ -6,16 +6,17 @@ signal killed(node_signalling)
 signal damage_dealt(area, damage, node_signalling)
 
 @onready var sprite = $Sprite2D
+@onready var health_bar := $ProgressBar
 
-var speed = 100
+var speed = 80
 var target
-var health = 1
+var health = 2
 var damage = 1
 var worth = 1
 var color = Globals.color.RED
 
 func _ready() -> void:
-	color = Globals.getRandomUnlockedColor()
+	color = Globals.getRandomUnlockedColor(true)
 	killed.connect(SignalController._on_enemy_killed)
 	damage_dealt.connect(SignalController._on_enemy_damage_dealt)
 	target = get_viewport_rect().size/2
@@ -23,13 +24,17 @@ func _ready() -> void:
 	if target.x <= global_position.x:
 		sprite.flip_h = true
 	pass
+	health_bar.max_value = health
 
 func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(target, delta * speed)
 	pass
 
 func getDamaged(amount: int):
+	if !health_bar.visible:
+		health_bar.show()
 	health -= amount
+	health_bar.value = health
 	if health <= 0:
 		kill()
 	pass

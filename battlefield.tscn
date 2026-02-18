@@ -4,10 +4,9 @@
 [ext_resource type="Script" uid="uid://csh4s3ms0h10f" path="res://battlefield.gd" id="1_tkjg1"]
 [ext_resource type="PackedScene" uid="uid://dv5nqcg8cr8ig" path="res://character.tscn" id="2_4y0t7"]
 [ext_resource type="Texture2D" uid="uid://br74ivdauoatm" path="res://sprites/ColorWheel.png" id="2_fxwnf"]
-[ext_resource type="PackedScene" uid="uid://b5m6qhn0vww6m" path="res://mine.tscn" id="6_y8d5v"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_tkjg1"]
-font_size = 8
+[sub_resource type="CircleShape2D" id="CircleShape2D_vsh2u"]
+radius = 5.0
 
 [node name="Battlefield" type="Node2D" unique_id=10332739]
 script = ExtResource("1_tkjg1")
@@ -57,260 +56,6 @@ maxAngle = 300
 [node name="Character" parent="." unique_id=377348478 instance=ExtResource("2_4y0t7")]
 position = Vector2(576, 324)
 
-[node name="Turrets" type="Node" parent="." unique_id=569110361]
-
-[node name="TurretSpot1" type="Node2D" parent="Turrets" unique_id=34636605]
-position = Vector2(556, 248)
-
-[node name="Label" type="Label" parent="Turrets/TurretSpot1" unique_id=218803143]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "1"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot2" type="Node2D" parent="Turrets" unique_id=1343917430]
-position = Vector2(596, 248)
-
-[node name="Label2" type="Label" parent="Turrets/TurretSpot2" unique_id=2123069566]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "2"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot3" type="Node2D" parent="Turrets" unique_id=901717911]
-position = Vector2(632, 268)
-
-[node name="Label3" type="Label" parent="Turrets/TurretSpot3" unique_id=1731758690]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "3"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot4" type="Node2D" parent="Turrets" unique_id=289022377]
-position = Vector2(652, 304)
-
-[node name="Label4" type="Label" parent="Turrets/TurretSpot4" unique_id=1889901288]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "4"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot5" type="Node2D" parent="Turrets" unique_id=115080391]
-position = Vector2(652, 344)
-
-[node name="Label5" type="Label" parent="Turrets/TurretSpot5" unique_id=1669278815]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "5"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot6" type="Node2D" parent="Turrets" unique_id=598685773]
-position = Vector2(632, 380)
-
-[node name="Label6" type="Label" parent="Turrets/TurretSpot6" unique_id=253834046]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "6"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot7" type="Node2D" parent="Turrets" unique_id=1148225715]
-position = Vector2(596, 400)
-
-[node name="Label7" type="Label" parent="Turrets/TurretSpot7" unique_id=787965111]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "7"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot8" type="Node2D" parent="Turrets" unique_id=311857352]
-position = Vector2(556, 400)
-
-[node name="Label8" type="Label" parent="Turrets/TurretSpot8" unique_id=653316252]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "8"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot9" type="Node2D" parent="Turrets" unique_id=617693465]
-position = Vector2(520, 380)
-
-[node name="Label9" type="Label" parent="Turrets/TurretSpot9" unique_id=1234977030]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "9"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot10" type="Node2D" parent="Turrets" unique_id=669951944]
-position = Vector2(500, 344)
-
-[node name="Label10" type="Label" parent="Turrets/TurretSpot10" unique_id=1974226808]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "10"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot11" type="Node2D" parent="Turrets" unique_id=2128838717]
-position = Vector2(500, 304)
-
-[node name="Label11" type="Label" parent="Turrets/TurretSpot11" unique_id=1821419457]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "11"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TurretSpot12" type="Node2D" parent="Turrets" unique_id=1940211537]
-position = Vector2(520, 268)
-
-[node name="Label12" type="Label" parent="Turrets/TurretSpot12" unique_id=1790208944]
-z_index = -1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "12"
-label_settings = SubResource("LabelSettings_tkjg1")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="UI" type="Control" parent="." unique_id=10518691]
 layout_mode = 3
 anchors_preset = 0
@@ -337,54 +82,7 @@ layout_mode = 0
 offset_right = 252.0
 offset_bottom = 113.0
 
-[node name="MineGridContainer" type="GridContainer" parent="UI/LeftContainer/VBoxContainer" unique_id=1890581380]
-layout_mode = 2
-columns = 3
-
-[node name="RedMineLabel" type="Label" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=1825642549]
-layout_mode = 2
-text = "Red Mine"
-
-[node name="REDMineButton" type="Button" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=175042219]
-layout_mode = 2
-size_flags_horizontal = 8
-disabled = true
-text = "Buy"
-
-[node name="RedMineCost" type="Label" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=1543643562]
-layout_mode = 2
-text = "5 Red"
-
-[node name="GreenMineLabel" type="Label" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=212200321]
-layout_mode = 2
-text = "Green Mine"
-
-[node name="GREENMineButton" type="Button" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=294821593]
-layout_mode = 2
-disabled = true
-text = "Buy"
-
-[node name="GreenMineCost" type="Label" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=1266909275]
-layout_mode = 2
-text = "5 Green"
-
-[node name="BlueMineLabel" type="Label" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=693182982]
-layout_mode = 2
-text = "Blue Mine"
-
-[node name="BLUEMineButton" type="Button" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=736734523]
-layout_mode = 2
-disabled = true
-text = "Buy"
-
-[node name="BlueMineCost" type="Label" parent="UI/LeftContainer/VBoxContainer/MineGridContainer" unique_id=1050792108]
-layout_mode = 2
-text = "5 Blue"
-
-[node name="HSeparator" type="HSeparator" parent="UI/LeftContainer/VBoxContainer" unique_id=291265232]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="UI/LeftContainer/VBoxContainer" unique_id=1953531849]
+[node name="Label3" type="Label" parent="UI/LeftContainer/VBoxContainer" unique_id=1953531849]
 layout_mode = 2
 text = "Turret"
 horizontal_alignment = 1
@@ -393,146 +91,28 @@ horizontal_alignment = 1
 layout_mode = 2
 columns = 2
 
-[node name="Label" type="Label" parent="UI/LeftContainer/VBoxContainer/GridContainer" unique_id=1863389454]
+[node name="Label" type="Label" parent="UI/LeftContainer/VBoxContainer/GridContainer" unique_id=1723559154]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Color"
-horizontal_alignment = 2
-
-[node name="TurretOption" type="OptionButton" parent="UI/LeftContainer/VBoxContainer/GridContainer" unique_id=27277362]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Label2" type="Label" parent="UI/LeftContainer/VBoxContainer/GridContainer" unique_id=1850331991]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Cost"
+text = "Cost:"
 horizontal_alignment = 2
 
 [node name="TurretCostLabel" type="Label" parent="UI/LeftContainer/VBoxContainer/GridContainer" unique_id=718931683]
 layout_mode = 2
-horizontal_alignment = 1
-
-[node name="TurretGridContainer" type="GridContainer" parent="UI/LeftContainer/VBoxContainer" unique_id=160974622]
-layout_mode = 2
-columns = 2
-
-[node name="Label" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1723559154]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Pos "
-horizontal_alignment = 1
-
-[node name="Label3" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=2006308703]
-layout_mode = 2
-size_flags_horizontal = 3
-horizontal_alignment = 1
-
-[node name="Label4" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1044605050]
-layout_mode = 2
-text = "1"
-horizontal_alignment = 1
-
-[node name="TurretButton1" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1432123471]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label6" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1233105333]
-layout_mode = 2
-text = "2"
-horizontal_alignment = 1
-
-[node name="TurretButton2" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1750112760]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label8" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1875820159]
-layout_mode = 2
-text = "3"
-horizontal_alignment = 1
-
-[node name="TurretButton3" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1508565648]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label10" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1738044595]
-layout_mode = 2
-text = "4"
-horizontal_alignment = 1
-
-[node name="TurretButton4" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=2038675560]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label12" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1233147578]
-layout_mode = 2
 text = "5"
-horizontal_alignment = 1
 
-[node name="TurretButton5" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1265632775]
+[node name="Label2" type="Label" parent="UI/LeftContainer/VBoxContainer/GridContainer" unique_id=1850331991]
 layout_mode = 2
-text = "Buy"
+size_flags_horizontal = 3
+text = "Resource:"
+horizontal_alignment = 2
 
-[node name="Label14" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1342181169]
+[node name="GreyAmountLabel" type="Label" parent="UI/LeftContainer/VBoxContainer/GridContainer" unique_id=1863389454]
 layout_mode = 2
-text = "6"
-horizontal_alignment = 1
+size_flags_horizontal = 3
+text = "0"
 
-[node name="TurretButton6" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1479206774]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label16" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=680981670]
-layout_mode = 2
-text = "7"
-horizontal_alignment = 1
-
-[node name="TurretButton7" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=447980388]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label18" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1148418428]
-layout_mode = 2
-text = "8"
-horizontal_alignment = 1
-
-[node name="TurretButton8" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=36851186]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label20" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=788624171]
-layout_mode = 2
-text = "9"
-horizontal_alignment = 1
-
-[node name="TurretButton9" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=2087427855]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label22" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1657295090]
-layout_mode = 2
-text = "10"
-horizontal_alignment = 1
-
-[node name="TurretButton10" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1869024632]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label24" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=380032897]
-layout_mode = 2
-text = "11"
-horizontal_alignment = 1
-
-[node name="TurretButton11" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1376992646]
-layout_mode = 2
-text = "Buy"
-
-[node name="Label26" type="Label" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=612560092]
-layout_mode = 2
-text = "12"
-horizontal_alignment = 1
-
-[node name="TurretButton12" type="Button" parent="UI/LeftContainer/VBoxContainer/TurretGridContainer" unique_id=1489745613]
+[node name="Button" type="Button" parent="UI/LeftContainer/VBoxContainer" unique_id=2040909389]
 layout_mode = 2
 text = "Buy"
 
@@ -670,45 +250,11 @@ grow_vertical = 2
 text = "0/5"
 horizontal_alignment = 1
 
-[node name="Mines" type="Node" parent="." unique_id=1335362805]
+[node name="PipCollector" type="Area2D" parent="." unique_id=1285511909]
 
-[node name="REDMineSpot" type="Node2D" parent="Mines" unique_id=1298113207]
-process_mode = 4
-visible = false
-position = Vector2(576, 196)
-
-[node name="Mine" parent="Mines/REDMineSpot" unique_id=1006416543 instance=ExtResource("6_y8d5v")]
-color = "RED"
-
-[node name="GREENMineSpot" type="Node2D" parent="Mines" unique_id=557309130]
-process_mode = 4
-visible = false
-position = Vector2(684, 388)
-
-[node name="Mine" parent="Mines/GREENMineSpot" unique_id=572385735 instance=ExtResource("6_y8d5v")]
-color = "GREEN"
-
-[node name="BLUEMineSpot" type="Node2D" parent="Mines" unique_id=908480540]
-process_mode = 4
-visible = false
-position = Vector2(468, 388)
-
-[node name="Mine" parent="Mines/BLUEMineSpot" unique_id=947880786 instance=ExtResource("6_y8d5v")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PipCollector" unique_id=1295427446]
+shape = SubResource("CircleShape2D_vsh2u")
 
 [connection signal="timeout" from="PipTimer" to="." method="_on_pip_timer_timeout"]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/MineGridContainer/REDMineButton" to="." method="_on_mine_button_pressed" binds= ["RED"]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/MineGridContainer/GREENMineButton" to="." method="_on_mine_button_pressed" binds= ["GREEN"]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/MineGridContainer/BLUEMineButton" to="." method="_on_mine_button_pressed" binds= ["BLUE"]]
-[connection signal="item_selected" from="UI/LeftContainer/VBoxContainer/GridContainer/TurretOption" to="." method="_on_turret_option_item_selected" unbinds=1]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton1" to="." method="_on_turret_button_pressed" binds= [1]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton2" to="." method="_on_turret_button_pressed" binds= [2]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton3" to="." method="_on_turret_button_pressed" binds= [3]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton4" to="." method="_on_turret_button_pressed" binds= [4]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton5" to="." method="_on_turret_button_pressed" binds= [5]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton6" to="." method="_on_turret_button_pressed" binds= [6]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton7" to="." method="_on_turret_button_pressed" binds= [7]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton8" to="." method="_on_turret_button_pressed" binds= [8]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton9" to="." method="_on_turret_button_pressed" binds= [9]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton10" to="." method="_on_turret_button_pressed" binds= [10]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton11" to="." method="_on_turret_button_pressed" binds= [11]]
-[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton12" to="." method="_on_turret_button_pressed" binds= [12]]
+[connection signal="pressed" from="UI/LeftContainer/VBoxContainer/Button" to="." method="_on_turret_button_pressed"]
+[connection signal="area_entered" from="PipCollector" to="." method="_on_pip_collector_area_entered"]

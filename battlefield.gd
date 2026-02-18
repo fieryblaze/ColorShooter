@@ -1,16 +1,9 @@
 extends Node2D
 
 @onready var pipScene = preload("res://pip.tscn")
-@onready var redTurretScene = preload("res://red_turret.tscn")
-#####Green turret scene
-@onready var blueTurretScene = preload("res://blue_turret.tscn")
-#####Yellow turret scene
-#####Cyan turret scene
-#####Magenta turret scene
-#####White turret scene
-var turretScenes = []
-@onready var turretOption = get_node("UI/LeftContainer/VBoxContainer/GridContainer/TurretOption")
+@onready var turretScene := preload("res://turret.tscn")
 @onready var turretCostLabel = get_node("UI/LeftContainer/VBoxContainer/GridContainer/TurretCostLabel")
+@onready var greyAmountLabel = $UI/LeftContainer/VBoxContainer/GridContainer/GreyAmountLabel
 @onready var pipTimer = get_node("PipTimer")
 @onready var enemiesKilledLabel = get_node("UI/RightContainer/ProgressContainer/EnemiesKilledLabel")
 var progressBars = []
@@ -18,14 +11,24 @@ var progressBars = []
 @onready var greenProgress = get_node("UI/RightContainer/ProgressContainer/GreenProgressBar")
 @onready var blueProgress = get_node("UI/RightContainer/ProgressContainer/BlueProgressBar")
 @onready var permanentProgress = get_node("UI/RightContainer/ProgressContainer/PermanentProgressBar")
-var mineButtons = []
-@onready var redMineButton = get_node("UI/LeftContainer/VBoxContainer/MineGridContainer/REDMineButton")
-@onready var greenMineButton = get_node("UI/LeftContainer/VBoxContainer/MineGridContainer/GREENMineButton")
-@onready var blueMineButton = get_node("UI/LeftContainer/VBoxContainer/MineGridContainer/BLUEMineButton")
+@onready var pipCollector = $PipCollector
 
 @export var max_pips = 5
 @export var min_pip_spawn = 1.0
 @export var max_pip_spawn = 2.0
+var player_damage = 2
+
+var current_turret_cost = 0:
+	set(value):
+		current_turret_cost = value
+		updateCostLabel()
+var turret_cost_modifier = 1
+var pips_collected = 0
+var pips_per_grey = 5
+var grey_amount = 0:
+	set(value):
+		grey_amount = value
+		updateGreyAmountLabel()
 
 func _enter_tree() -> void:
 	Globals.battlefieldNode = self
@@ -34,40 +37,29 @@ func _ready() -> void:
 	progressBars.append(redProgress)
 	progressBars.append(greenProgress)
 	progressBars.append(blueProgress)
-	turretScenes.append(redTurretScene)
-	####green turret scene
-	turretScenes.append("")
-	turretScenes.append(blueTurretScene)
-	####yellow turret scene
-	turretScenes.append("")
-	####cyan turret scene
-	turretScenes.append("")
-	####magenta turret scene
-	turretScenes.append("")
-	####white turret scene
-	turretScenes.append("")
 	setProgress()
 	permanentProgress.get_child(0).text = str(Permanents.resource)
-	
-	mineButtons.append(redMineButton)
-	mineButtons.append(greenMineButton)
-	mineButtons.append(blueMineButton)
-	for x in range(Permanents.dict.mine_unlocked.size()):
-		if Permanents.dict.mine_unlocked[x] == 1:
-			mineButtons[x].disabled = false
-	for x in range(Permanents.dict.turret_unlocked.size()):
-		if Permanents.dict.turret_unlocked[x] == 1:
-			var key = Globals.color.find_key(x)
-			turretOption.add_item(str(key),x)
-	updateCost()
+	updateCostLabel()
 
-func updateCost():
-	var ID = turretOption.get_selected_id()
-	print(ID)
-	if ID != -1:
-		var cost = Permanents.dict.turret_cost_modifier[ID] + 1
-		cost += Permanents.dict.turret_power_modifier[ID]
-		turretCostLabel.text = str(cost)
+func _process(delta: float) -> void:
+	pipCollector.global_position = get_global_mouse_position()
+
+func increase_pips():
+	pips_collected += 1
+	if pips_collected >= pips_per_grey:
+		grey_amount += 1
+		pips_collected -= pips_per_grey
+
+func updateGreyAmountLabel():
+	greyAmountLabel.text = str(grey_amount)	
+
+func updateCostLabel():
+	turretCostLabel.text = str(current_turret_cost)
+
+func increaseTurretCost():
+	current_turret_cost += turret_cost_modifier
+	turret_cost_modifier = turret_cost_modifier * 2
+	pass
 
 func playerKilled():
 	Permanents.resource = int(permanentProgress.get_child(0).text)
@@ -76,7 +68,6 @@ func playerKilled():
 		GameController.num_pips[x] = 0
 	get_tree().call_deferred("change_scene_to_file", "res://upgrades.tscn")
 	Permanents.total_upgrades = 0
-	#get_tree().change_scene_to_file("res://upgrades.tscn")
 
 func setProgress():
 	for x in progressBars.size():
@@ -97,47 +88,24 @@ func updateColorProgress(color):
 	progressBars[color].get_child(0).text = str(amount) + "/" + str(maxAmount)
 	pass
 
-func addTurret(pos, color):
-	var turret = turretScenes[color].instantiate()
-	get_node("Turrets/TurretSpot" + str(pos)).add_child(turret)
+func addTurret():
+	var turret: Turret = turretScene.instantiate()
+	add_child(turret)
+	turret.pick_up()
+	GameController.turret_to_set = turret
 	pass
 
-
-
-#func _on_pip_timer_timeout() -> void:
-	#var color = getRandomUnlockedColor()
-	##if no colors unlocked or have already spawned max pips, return
-	#if color == -1:
-		#return
-	##if GameController.num_pips >= max_pips:
-		##return
-	#var pip = pipScene.instantiate()
-	#add_child(pip)
-	#GameController.increasePips(color)
-	#pip.setColor(color)
-	#var pos = Vector2(randi_range(252,900), randi_range(0,648))
-	#pip.global_position = pos
-	#pipTimer.start(randf_range(min_pip_spawn,max_pip_spawn))
-
-func _on_mine_button_pressed(color: String) -> void:
-	if Globals.playerNode.hasColor(5, Globals.color[color]):
-		Globals.playerNode.decreaseColor(5, Globals.color[color])
-		get_node("Mines/" + color + "MineSpot").visible = true
-		get_node("Mines/" + color + "MineSpot").process_mode = Node.PROCESS_MODE_INHERIT
-		get_node("UI/LeftContainer/VBoxContainer/MineGridContainer/" + color + "MineButton").disabled = true
-
-
-func _on_turret_button_pressed(number: int) -> void:
-	#don't allow buying if no turrets unlocked
-	if Permanents.dict.turret_unlocked.all(func unlocked(b): return (b == 0)):
+func _on_turret_button_pressed() -> void:
+	if GameController.turret_to_set != null:
 		return
-	var cost = int(turretCostLabel.text)
-	var color = turretOption.get_selected_id()
-	if Globals.playerNode.hasColor(cost, color):
-		Globals.playerNode.decreaseColor(cost, color)
-		addTurret(number, color)
-		get_node("UI/LeftContainer/VBoxContainer/TurretGridContainer/TurretButton" + str(number)).disabled = true
+	if grey_amount >= current_turret_cost:
+		addTurret()
+		grey_amount -= current_turret_cost
+		increaseTurretCost()
 
 
-func _on_turret_option_item_selected() -> void:
-	updateCost()
+func _on_pip_collector_area_entered(area: Area2D) -> void:
+	if area.is_in_group("pip"):
+		area.move(Globals.playerNode.global_position)
+	if area.is_in_group("enemy"):
+		area.getDamaged(player_damage)

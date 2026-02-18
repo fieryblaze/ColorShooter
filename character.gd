@@ -3,7 +3,7 @@ extends Area2D
 @onready var sprite = $Sprite2D
 
 var health = [0,0,0]
-var maxHealth = [50,50,50]
+var maxHealth = [5,5,5]
 
 func _enter_tree() -> void:
 	Globals.playerNode = self

@@ -3,24 +3,30 @@ extends Node
 @onready var playerAttackScene = preload("res://player_attack.tscn")
 
 var num_pips = [0,0,0]
+var turret_to_set: Turret = null
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			mouseClick(event.position)
 			
-func mouseClick(pos):
+func mouseClick(pos: Vector2):
+	if turret_to_set != null:
+		turret_to_set.set_down()
+		turret_to_set = null
+		return
 	var playerAttack = playerAttackScene.instantiate()
 	add_child(playerAttack)
 	playerAttack.position = pos
 	playerAttack.visible = true
 	pass
 
-func collectPip(pip, mine_pip = false):
-	var amount = 1
-	if not mine_pip:
+func collectPip(pip):
+	Globals.battlefieldNode.increase_pips()
+	if pip.color != Globals.color.GREY:
+		var amount = 1
 		amount += Permanents.dict.pip_strength_modifier[pip.color]
-	Globals.playerNode.addColor(amount,pip.color)
+		Globals.playerNode.addColor(amount,pip.color)
 	pip.destroy()
 
 func increasePips(color, amount = 1):
