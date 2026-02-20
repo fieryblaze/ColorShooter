@@ -6,7 +6,16 @@ var playerNode
 var battlefieldNode
 var enemies_killed = 0
 var pips_collected = 0
-var selectedEnemy: Area2D
+var selectedEnemy: Area2D:
+	set(value):
+		if is_instance_valid(selectedEnemy):
+			selectedEnemy.selected = false
+		selectedEnemy = value
+var selectedTurret: Turret:
+	set(value):
+		if is_instance_valid(selectedTurret):
+			selectedTurret.selected = false
+		selectedTurret = value
 
 func getPointOnCircle(degree: int, radius: int, centerPoint: Vector2) -> Vector2:
 	var x = (radius * cos(deg_to_rad(degree))) + centerPoint.x
@@ -28,3 +37,22 @@ func getRandomUnlockedColor(with_grey: bool = false) -> int:
 		if Permanents.dict.color_unlocked[next] == 1:
 			return next
 	return -1
+
+func getColorName(c: int) -> String:
+	var s = ""
+	match c:
+		-1: s = "Grey"
+		0: s = "Red"
+		1: s = "Green"
+		2: s = "Blue"
+		3: s = "Yellow"
+		4: s = "Magenta"
+		5: s = "Cyan"
+		6: s = "White"
+	return s
+
+func upgradeTurretGreen(turret: Turret):
+	turret.special_attack = "res://damage_over_time.gd"
+	turret.special_attack_name = "Poison"
+	turret.color = color.GREEN
+	turret.sight_range += 200

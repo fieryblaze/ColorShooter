@@ -12,7 +12,7 @@ extends Node2D
 @export var maxAngle = 0
 @export var upgrade_time = 30.0
 
-var radius = 920
+var radius = 577
 var time_ran = 0.0
 
 func _process(delta: float) -> void:
@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 		time_ran = 0.0
 
 func _ready() -> void:
-	resetTimer(1)
+	resetTimer(0.1)
 
 func resetTimer(low = minSpawnTime, high = maxSpawnTime):
 	var time = randf_range(low, high)

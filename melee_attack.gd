@@ -1,7 +1,6 @@
 extends Attack
 
 @onready var collision = get_node("Area2D/CollisionShape2D")
-@onready var sprite = get_node("Sprite2D")
 
 func setSize(length, width):
 	collision.shape.height = length

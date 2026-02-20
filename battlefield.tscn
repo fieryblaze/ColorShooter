@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://csh4s3ms0h10f" path="res://battlefield.gd" id="1_tkjg1"]
 [ext_resource type="PackedScene" uid="uid://dv5nqcg8cr8ig" path="res://character.tscn" id="2_4y0t7"]
 [ext_resource type="Texture2D" uid="uid://br74ivdauoatm" path="res://sprites/ColorWheel.png" id="2_fxwnf"]
+[ext_resource type="Script" uid="uid://ny0ip3gugdse" path="res://selected_turret_UI.gd" id="5_tkjg1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vsh2u"]
 radius = 5.0
@@ -115,6 +116,72 @@ text = "0"
 [node name="Button" type="Button" parent="UI/LeftContainer/VBoxContainer" unique_id=2040909389]
 layout_mode = 2
 text = "Buy"
+
+[node name="HSeparator" type="HSeparator" parent="UI/LeftContainer/VBoxContainer" unique_id=731010344]
+layout_mode = 2
+
+[node name="SelectedTurret" type="VBoxContainer" parent="UI/LeftContainer/VBoxContainer" unique_id=1783700862]
+layout_mode = 2
+script = ExtResource("5_tkjg1")
+
+[node name="Label" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret" unique_id=1151744700]
+layout_mode = 2
+text = "Selected Turret"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="UI/LeftContainer/VBoxContainer/SelectedTurret" unique_id=1364410980]
+layout_mode = 2
+columns = 2
+
+[node name="Label" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=1403167088]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Color:  "
+horizontal_alignment = 2
+
+[node name="Color" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=1878113812]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=1919547714]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sight Range:  "
+horizontal_alignment = 2
+
+[node name="SightRange" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=1587982187]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label3" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=906356488]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Attack Speed:  "
+horizontal_alignment = 2
+
+[node name="AttackSpeed" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=621009473]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label4" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=115462548]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Damage:  "
+horizontal_alignment = 2
+
+[node name="Damage" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=441554618]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label5" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=2028824822]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Special:  "
+horizontal_alignment = 2
+
+[node name="Special" type="Label" parent="UI/LeftContainer/VBoxContainer/SelectedTurret/GridContainer" unique_id=136748150]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="RightContainer" type="Control" parent="UI" unique_id=972345256]
 z_index = 1

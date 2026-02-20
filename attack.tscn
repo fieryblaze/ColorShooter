@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_scwu1"]
 radius = 4.0
 
-[node name="attack" type="Node2D" unique_id=1565766563 groups=["singleAttack"]]
+[node name="attack" type="Node2D" unique_id=1565766563]
 script = ExtResource("1_63pi1")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=23748636]

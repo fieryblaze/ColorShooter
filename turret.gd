@@ -9,12 +9,17 @@ extends Area2D
 @onready var sight:Area2D = get_node("Sight")
 @onready var sprite:Sprite2D = $Sprite2D
 @onready var pips:Node = $Pips
+@onready var selected_sprite:Sprite2D = $SelectedSprite
 
 @export var scene_name = "res://attack.tscn"
-@export var attack_speed:float = 0.2
+@export var attack_speed:float = 4
 @export var colorName = "GREY"
-@export var sight_range = 40
+@export var sight_range = 40:
+	set(value):
+		sight_range = value
+		sight.get_child(0).shape.radius = sight_range
 
+var damage: int = 1
 var color: int:
 	set(value):
 		color = value
@@ -24,6 +29,12 @@ var target
 var attackScene
 var following_mouse := false
 var enemies_in_range := []
+var special_attack: String = ""
+var special_attack_name: String = ""
+var selected := false:
+	set(value):
+		selected = value
+		selected_sprite.visible = value
 
 func _ready() -> void:
 	attackScene = load(scene_name)
@@ -32,12 +43,12 @@ func _ready() -> void:
 	attack_speed += Permanents.dict.turret_speed_modifier[color]
 	if attack_speed <= 0.1: attack_speed = 0.1
 	sight.get_child(0).shape.radius = sight_range
-	color = Globals.color[colorName]
 	for x in range(Permanents.dict.turret_pips_unlocked):
 		if x > 2:
 			break
 		pips.get_child(x).visible = true
-	
+		
+	Globals.upgradeTurretGreen(self)
 	print(add_color(Globals.color.GREEN))
 	print(add_color(Globals.color.RED))
 	print(add_color(Globals.color.BLUE))
@@ -89,9 +100,9 @@ func update_color():
 func setTarget(collisions: Array):
 	if not is_instance_valid(target):
 		target = null
-	#if collisions.has(Globals.selectedEnemy):
-		#target = Globals.selectedEnemy
-		#return
+	if collisions.has(Globals.selectedEnemy):
+		target = Globals.selectedEnemy
+		return
 	if not collisions.has(target):
 		target = null
 		for area in collisions:
@@ -104,10 +115,13 @@ func getPossibleTargets() -> Array:
 	return enemies_in_range
 
 # keep separate for inheritors to modify
-func modifyAttack(attack, pos):
+func modifyAttack(attack: Attack, pos):
 	attack.setTarget(pos)
 	attack.increaseDamage(Permanents.dict.turret_power_modifier[color])
 	attack.color = color
+	attack.damage = damage
+	if special_attack != "":
+		attack.special_attack = special_attack
 	
 
 func fireAtEnemy(pos):
@@ -124,3 +138,10 @@ func _on_sight_area_entered(area: Area2D) -> void:
 
 func _on_sight_area_exited(area: Area2D) -> void:
 	enemies_in_range.erase(area)
+
+
+func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			Globals.selectedTurret = self
+			selected = true

@@ -15,11 +15,6 @@ func mouseClick(pos: Vector2):
 		turret_to_set.set_down()
 		turret_to_set = null
 		return
-	var playerAttack = playerAttackScene.instantiate()
-	add_child(playerAttack)
-	playerAttack.position = pos
-	playerAttack.visible = true
-	pass
 
 func collectPip(pip):
 	Globals.battlefieldNode.increase_pips()

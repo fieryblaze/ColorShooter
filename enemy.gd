@@ -5,15 +5,20 @@ extends Area2D
 signal killed(node_signalling)
 signal damage_dealt(area, damage, node_signalling)
 
-@onready var sprite = $Sprite2D
+@onready var sprite := $Sprite2D
 @onready var health_bar := $ProgressBar
+@onready var selected_sprite := $SelectedSprite
 
-var speed = 80
+var speed = 20
 var target
-var health = 2
+var health = 5
 var damage = 1
 var worth = 1
 var color = Globals.color.RED
+var selected := false:
+	set(value):
+		selected = value
+		selected_sprite.visible = value
 
 func _ready() -> void:
 	color = Globals.getRandomUnlockedColor(true)
@@ -61,3 +66,10 @@ func damageNode(node, amount: int):
 func _on_area_entered(area: Area2D) -> void:
 	emit_signal("damage_dealt", area, damage, self)
 	pass # Replace with function body.
+
+
+func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			Globals.selectedEnemy = self
+			selected = true

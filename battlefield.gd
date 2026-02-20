@@ -4,6 +4,7 @@ extends Node2D
 @onready var turretScene := preload("res://turret.tscn")
 @onready var turretCostLabel = get_node("UI/LeftContainer/VBoxContainer/GridContainer/TurretCostLabel")
 @onready var greyAmountLabel = $UI/LeftContainer/VBoxContainer/GridContainer/GreyAmountLabel
+@onready var selectedTurretUI = $UI/LeftContainer/VBoxContainer/SelectedTurret
 @onready var pipTimer = get_node("PipTimer")
 @onready var enemiesKilledLabel = get_node("UI/RightContainer/ProgressContainer/EnemiesKilledLabel")
 var progressBars = []
@@ -16,7 +17,7 @@ var progressBars = []
 @export var max_pips = 5
 @export var min_pip_spawn = 1.0
 @export var max_pip_spawn = 2.0
-var player_damage = 2
+var player_damage = 0
 
 var current_turret_cost = 0:
 	set(value):
@@ -49,6 +50,9 @@ func increase_pips():
 	if pips_collected >= pips_per_grey:
 		grey_amount += 1
 		pips_collected -= pips_per_grey
+
+func updateSelectedTurret(turret):
+	selectedTurretUI.updateSelectedTurret(turret)
 
 func updateGreyAmountLabel():
 	greyAmountLabel.text = str(grey_amount)	

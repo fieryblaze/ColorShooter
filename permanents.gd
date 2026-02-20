@@ -14,7 +14,7 @@ var dict = {
 	turret_speed_modifier = [0,0,0,0,0,0,0],
 	turret_cost_modifier = [0,0,0,0,0,0,0],
 	turret_power_modifier = [0,0,0,0,0,0,0], #will also increase cost by the same amount
-	starting_health_modifier = [0,0,0],
+	starting_health_modifier = [5,0,0],
 	max_health_modifier = [0,0,0],
 	pip_strength_modifier = [0,0,0]
 	}
