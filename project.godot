@@ -25,6 +25,7 @@ GameController="*uid://g6vi8igeek66"
 Globals="*uid://x1uasouwt5m"
 SignalController="*uid://dxycuacv3nxms"
 Permanents="*uid://xtor3a16eday"
+Cursor="*uid://buhhfv5oeqwcg"
 
 [display]
 

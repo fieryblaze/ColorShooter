@@ -5,6 +5,7 @@ extends Node2D
 @onready var turretCostLabel = get_node("UI/LeftContainer/VBoxContainer/GridContainer/TurretCostLabel")
 @onready var greyAmountLabel = $UI/LeftContainer/VBoxContainer/GridContainer/GreyAmountLabel
 @onready var selectedTurretUI = $UI/LeftContainer/VBoxContainer/SelectedTurret
+@onready var upgradesUI = $UI/LeftContainer/VBoxContainer/Upgrades
 @onready var pipTimer = get_node("PipTimer")
 @onready var enemiesKilledLabel = get_node("UI/RightContainer/ProgressContainer/EnemiesKilledLabel")
 var progressBars = []
@@ -17,7 +18,7 @@ var progressBars = []
 @export var max_pips = 5
 @export var min_pip_spawn = 1.0
 @export var max_pip_spawn = 2.0
-var player_damage = 0
+var player_damage = 1
 
 var current_turret_cost = 0:
 	set(value):
@@ -53,6 +54,7 @@ func increase_pips():
 
 func updateSelectedTurret(turret):
 	selectedTurretUI.updateSelectedTurret(turret)
+	upgradesUI.updateUpgrades(turret)
 
 func updateGreyAmountLabel():
 	greyAmountLabel.text = str(grey_amount)	
@@ -92,6 +94,19 @@ func updateColorProgress(color):
 	progressBars[color].get_child(0).text = str(amount) + "/" + str(maxAmount)
 	pass
 
+func spendGrey(amount: int) -> bool:
+	if grey_amount >= amount:
+		grey_amount -= amount
+		return true
+	return false
+
+func spendColor(amount: int, color: int) -> bool:
+	var player = Globals.playerNode
+	if amount <= player.health[color]:
+		player.decreaseColor(amount, color)
+		return true
+	return false
+
 func addTurret():
 	var turret: Turret = turretScene.instantiate()
 	add_child(turret)
@@ -102,9 +117,8 @@ func addTurret():
 func _on_turret_button_pressed() -> void:
 	if GameController.turret_to_set != null:
 		return
-	if grey_amount >= current_turret_cost:
+	if spendGrey(current_turret_cost):
 		addTurret()
-		grey_amount -= current_turret_cost
 		increaseTurretCost()
 
 

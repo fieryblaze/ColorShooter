@@ -23,13 +23,11 @@ vframes = 4
 region_rect = Rect2(16, 0, 8, 8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1631118036]
-visible = false
 shape = SubResource("CircleShape2D_w7sqh")
 
 [node name="Sight" type="Area2D" parent="." unique_id=2032524948]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=517039947]
-visible = false
 shape = SubResource("CircleShape2D_w3cc6")
 
 [node name="Pips" type="Node2D" parent="." unique_id=885126922]
@@ -54,7 +52,7 @@ hframes = 4
 
 [node name="SelectedSprite" type="Sprite2D" parent="." unique_id=1539771881]
 visible = false
-position = Vector2(0, -7)
+position = Vector2(0, -10)
 texture = ExtResource("4_coqkk")
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://buhhfv5oeqwcg"]
+
+[ext_resource type="Texture2D" uid="uid://dhiluv21jktgi" path="res://sprites/sword_small.png" id="1_fsq4c"]
+[ext_resource type="Script" uid="uid://e3ukx6y0oqrp" path="res://cursor.gd" id="2_5l68f"]
+
+[node name="Cursor" type="Sprite2D" unique_id=2014321427]
+top_level = true
+z_index = 6
+texture = ExtResource("1_fsq4c")
+offset = Vector2(8, 8)
+script = ExtResource("2_5l68f")

@@ -10,6 +10,9 @@ signal damage_dealt(area, damage, node_signalling)
 @onready var selected_sprite := $SelectedSprite
 
 var speed = 20
+var min_speed = 5
+var max_speed = 20
+var slow_amount = 0
 var target
 var health = 5
 var damage = 1
@@ -32,8 +35,19 @@ func _ready() -> void:
 	health_bar.max_value = health
 
 func _physics_process(delta: float) -> void:
-	global_position = global_position.move_toward(target, delta * speed)
+	var current_speed = clamp(speed - slow_amount,min_speed,max_speed)
+	global_position = global_position.move_toward(target, delta * current_speed)
 	pass
+
+func slowDown(amount: int):
+	modulate = Color.SKY_BLUE
+	slow_amount += amount
+
+func speedUp(amount: int):
+	slow_amount -= amount
+	if slow_amount <= 0:
+		slow_amount = 0
+		modulate = Color.WHITE
 
 func getDamaged(amount: int):
 	if !health_bar.visible:

@@ -14,6 +14,7 @@ func mouseClick(pos: Vector2):
 	if turret_to_set != null:
 		turret_to_set.set_down()
 		turret_to_set = null
+		get_viewport().set_input_as_handled()
 		return
 
 func collectPip(pip):

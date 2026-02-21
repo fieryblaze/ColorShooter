@@ -51,8 +51,18 @@ func getColorName(c: int) -> String:
 		6: s = "White"
 	return s
 
+func upgradeTurret(turret: Turret, c: int):
+	turret.add_color(c)
+	match c:
+		1: upgradeTurretGreen(turret)
+		2: upgradeTurretBlue(turret)
+
 func upgradeTurretGreen(turret: Turret):
 	turret.special_attack = "res://damage_over_time.gd"
 	turret.special_attack_name = "Poison"
-	turret.color = color.GREEN
-	turret.sight_range += 200
+	turret.sight_range += 10
+
+func upgradeTurretBlue(turret: Turret):
+	turret.special_attack = "res://slow.gd"
+	turret.special_attack_name = "Slow"
+	turret.attack_speed -= 0.1

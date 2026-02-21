@@ -12,12 +12,13 @@ extends Area2D
 @onready var selected_sprite:Sprite2D = $SelectedSprite
 
 @export var scene_name = "res://attack.tscn"
-@export var attack_speed:float = 4
+@export var attack_speed:float = 1.5
 @export var colorName = "GREY"
 @export var sight_range = 40:
 	set(value):
 		sight_range = value
 		sight.get_child(0).shape.radius = sight_range
+		queue_redraw()
 
 var damage: int = 1
 var color: int:
@@ -35,6 +36,9 @@ var selected := false:
 	set(value):
 		selected = value
 		selected_sprite.visible = value
+		Globals.battlefieldNode.updateSelectedTurret(self)
+var num_pips = 0
+var has_pip = [false,false,false]
 
 func _ready() -> void:
 	attackScene = load(scene_name)
@@ -48,13 +52,8 @@ func _ready() -> void:
 			break
 		pips.get_child(x).visible = true
 		
-	Globals.upgradeTurretGreen(self)
-	print(add_color(Globals.color.GREEN))
-	print(add_color(Globals.color.RED))
-	print(add_color(Globals.color.BLUE))
-		
 func _draw() -> void:
-	draw_circle(position, sight_range, Color.BLACK, false, 1.0)
+	draw_circle(Vector2.ZERO, sight_range, Color.BLACK, false, 1.0)
 
 func _process(delta: float) -> void:
 	if following_mouse:
@@ -76,13 +75,14 @@ func set_down():
 func add_color(c: int) -> bool:
 	for pip in pips.get_children():
 		if pip.visible and pip.frame == 0:
+			has_pip[c] = true
 			pip.frame = c + 1
 			update_color()
 			return true
 	return false
 
 func update_color():
-	var num_pips = 0
+	num_pips = 0
 	var combined_color = 0
 	for pip in pips.get_children():
 		if pip.visible && pip.frame != 0:
@@ -141,6 +141,8 @@ func _on_sight_area_exited(area: Area2D) -> void:
 
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if following_mouse:
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			Globals.selectedTurret = self
